@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SharePoint Video Downloader",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Download view-only SharePoint and Stream videos with one click.",
   "permissions": ["activeTab", "scripting", "nativeMessaging", "tabs"],
   "host_permissions": [

@@ -26,19 +26,16 @@ You can also paste a video link straight into the app.
 
 ## Install
 
-### Option A: download the DMG (easiest)
+### Option A: download the DMG (recommended)
+
+The app is signed with an Apple Developer ID and notarized by Apple, so it installs like any other Mac app.
 
 1. Download the latest `SharePointVideoDownloader-x.y.dmg` from [Releases](../../releases) and drag the app
    to **Applications**.
-2. The app isn't signed with a paid Apple Developer ID, so macOS blocks the first launch. Double-click the app,
-   click **OK**, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
-   (Or run `xattr -dr com.apple.quarantine "/Applications/SharePoint Video Downloader.app"`.)
-3. In Safari: **Settings → Advanced → Show features for web developers**, then
-   **Settings → Developer → Allow unsigned extensions**.
-   ⚠️ Safari turns this option off every time it quits, so you'll need to tick it again after restarting Safari.
-4. **Settings → Extensions →** enable **SharePoint Video Downloader** and allow it on `sharepoint.com`.
+2. Open the app once. If `yt-dlp` or `ffmpeg` is missing, click **Install** in the app.
+3. Safari → **Settings → Extensions →** enable **SharePoint Video Downloader** and allow it on `sharepoint.com`.
 
-### Option B: build it yourself (no Safari re-enabling)
+### Option B: build it yourself
 
 Requires Xcode (from the App Store). Add any Apple ID in **Xcode → Settings → Accounts** — a free account is
 enough. Then:
@@ -62,7 +59,7 @@ Then open the app once and enable the extension in **Safari → Settings → Ext
 | Button stays grey on a video page | Wait for the player to load. Pages are re-checked for ~20 s after loading. |
 | "Couldn't find the video on this page" | Reload the page and try again once the video starts playing. |
 | Download fails with 401/403 | The page's access link expired. Reload the video page and click again. |
-| Extension disappeared from Safari (DMG install) | Re-enable **Developer → Allow unsigned extensions**. |
+| Extension disappeared from Safari (unsigned build) | Re-enable **Developer → Allow unsigned extensions** (only needed for builds without a certificate). |
 | Extension listed twice | Remove one copy of the app (see the note above). |
 
 ## How it works under the hood
@@ -79,7 +76,9 @@ except to Microsoft's servers, and links are kept only in memory while the app i
 
 - The Xcode project is generated from `project.yml`: `brew install xcodegen && xcodegen generate`.
 - Icons are drawn by `swift scripts/make-icons.swift .`
-- Release DMG (universal, unsigned): `./scripts/make-dmg.sh` → `dist/`.
+- Release DMG (universal): `./scripts/make-dmg.sh` → `dist/`. With a "Developer ID Application" certificate
+  in the keychain and a `notarytool` profile named `spvd-notary`, it signs, notarizes and staples automatically;
+  otherwise (or with `SPVD_UNSIGNED=1`) it builds an unsigned DMG.
 
 ## Disclaimer
 
@@ -108,16 +107,14 @@ para `~/Downloads/SharePoint Videos` (dá para trocar a pasta no app).
 **Requisitos:** macOS 14+, Safari e [Homebrew](https://brew.sh). O app instala o `yt-dlp` e o `ffmpeg` com um
 clique, se faltarem.
 
-### Opção A: DMG (mais fácil)
-1. Baixe o `.dmg` em [Releases](../../releases) e arraste o app para **Aplicativos**.
-2. Na primeira abertura o macOS bloqueia. Clique em **OK**, vá em **Ajustes do Sistema → Privacidade e Segurança**
-   e clique em **Abrir Mesmo Assim**.
-3. Safari → **Ajustes → Avançado → Mostrar recursos para desenvolvedores web**, depois
-   **Ajustes → Desenvolvedor → Permitir extensões não assinadas**.
-   ⚠️ O Safari desmarca essa opção sempre que é fechado.
-4. **Ajustes → Extensões →** ative **SharePoint Video Downloader** e permita o acesso a `sharepoint.com`.
+### Opção A: DMG (recomendado)
+O app é assinado com Developer ID e notarizado pela Apple: instala como qualquer outro app do Mac.
 
-### Opção B: compilar (a extensão continua ativa ao reabrir o Safari)
+1. Baixe o `.dmg` em [Releases](../../releases) e arraste o app para **Aplicativos**.
+2. Abra o app uma vez. Se faltar o `yt-dlp` ou o `ffmpeg`, clique em **Install** no app.
+3. Safari → **Ajustes → Extensões →** ative **SharePoint Video Downloader** e permita o acesso a `sharepoint.com`.
+
+### Opção B: compilar
 Precisa do Xcode e de um Apple ID adicionado em **Xcode → Ajustes → Contas** (conta gratuita serve):
 
 ```bash
